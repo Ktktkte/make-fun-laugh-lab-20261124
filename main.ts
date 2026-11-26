@@ -16,7 +16,7 @@ const entryPath = join(dirname(fileURLToPath(import.meta.url)), "entry.txt");
 const text = readFileSync(entryPath, "utf8");
 
 // Gate: entry.txt must be UTF-8, 1–200 chars, a single line.
-function validateEntry(entry: string): void {
+function validateEntry(entry) {
   if (!entry.trim()) {
     throw new Error("entry.txt is empty or only whitespace");
   }
