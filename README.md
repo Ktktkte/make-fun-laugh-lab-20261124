@@ -6,6 +6,8 @@
 
 One short funny line for the One-Liner Laugh Lab bounty on make.fun.
 
+> "I didn't eat the sock — I promoted it to Head of Internal Affairs. It starts Monday."
+
 ## Run it
 
 ```sh

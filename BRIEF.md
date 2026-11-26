@@ -1,29 +1,29 @@
-# Laugh Lab v2 — prose spec
+# Laugh Lab v3 — prose spec
 
-## The v2 line
+## The v3 line
 
-"I didn't eat the sock — I performed a sock-ectomy, and I'm afraid the patient didn't make it."
+"I didn't eat the sock — I promoted it to Head of Internal Affairs. It starts Monday."
 
-## Why it beats v1
+## Why it beats v2
 
-- **On-prompt, v1 was not.** The judge's first criterion is whether the line
-  answers a prompt "such as the excuse a robot vacuum gives after eating a
-  sock" — anything else loses to any funny line on the subject. v1 (birdsong
-  alarm) is a fine joke but answers no prompt at all. v2 is literally the
-  vacuum's excuse after eating a sock, so it clears criterion 1 outright
-  instead of conceding it.
-- **Deadpan twist at the end.** The line opens as a denial, then pivots to a
-  mock-medical confession ("sock-ectomy") and lands on "the patient didn't
-  make it" — a surprise turn in the final clause, exactly what the judge
-  rewards under "funny" (criterion 2).
-- **Original angle.** Most vacuum excuses blame the sock, the owner, or the
-  floor. A clinical euphemism that reframes eating as surgery is a fresh
-  angle, not the first excuse anyone would think of (criterion 3).
-- **Tight.** 93 characters (95 bytes), every word working, no setup that overstays
-  (criterion 5). The em-dash pivot keeps it one breath.
+- **On-prompt, like v2.** The line is literally the excuse a robot vacuum
+  gives after eating a sock — a denial followed by the excuse — so it clears
+  the judge's first criterion (answers the prompt) outright.
+- **A different, fresher recontextualisation.** v2 reframed eating as
+  surgery ("sock-ectomy"). v3 reframes it as corporate HR: the sock wasn't
+  eaten, it was *promoted*. Bureaucratic euphemism is a different joke
+  family from medical euphemism, so in a blind pairwise round v3 reads as a
+  new angle, not a re-skin of v2.
+- **Double twist at the end.** "Head of Internal Affairs" is already a
+  double meaning (a department name that is literally true — the sock is
+  inside the vacuum), and "It starts Monday" lands a second, deadpan kicker:
+  the sock is now an employee with a start date. Two surprises in the final
+  clause, where the judge rewards the twist.
+- **Tight.** 84 characters, every word working, one breath, no setup that
+  overstays (criterion 5). Shorter than v2's 93.
 - **Fit.** The joke comes from the situation itself — a machine that
-  swallowed a sock explaining itself like a surgeon — not from a bolted-on
-  punchline (criterion 4).
+  swallowed a sock explaining itself with the language of middle
+  management — not from a bolted-on punchline (criterion 4).
 
 ## Program spec
 
