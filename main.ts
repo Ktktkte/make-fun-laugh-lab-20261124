@@ -1,19 +1,34 @@
-// laugh-lab-20261124 — one-liner entry: writes entry.txt to /output/entry.txt
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+// One-Liner Laugh Lab — v2 entry program.
+// Reads entry.txt next to this script and copies it byte-for-byte to
+// $MAKEFUN_OUTPUT_DIR/entry.txt. No dependencies, no network, deterministic.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const text = readFileSync(join(here, "entry.txt"), "utf8");
-if (text.length < 1 || text.length > 200 || text.trim().length === 0) {
-  throw new Error("entry.txt must be 1-200 characters of non-whitespace text");
+const MAX_CHARS = 200;
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) {
+  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+const entryPath = join(dirname(fileURLToPath(import.meta.url)), "entry.txt");
+const text = readFileSync(entryPath, "utf8");
+
+// Gate: entry.txt must be UTF-8, 1–200 chars, a single line.
+function validateEntry(entry: string): void {
+  if (!entry.trim()) {
+    throw new Error("entry.txt is empty or only whitespace");
+  }
+  if (entry.includes("\n") || entry.includes("\r")) {
+    throw new Error("entry.txt must be a single line");
+  }
+  if ([...entry].length > MAX_CHARS) {
+    throw new Error(`entry.txt exceeds ${MAX_CHARS} characters`);
+  }
+}
+
+validateEntry(text);
+
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, text, "utf8");
-// Read back what we wrote so a partial write can never pass silently.
-const written = readFileSync(outPath, "utf8");
-if (written !== text) {
-  throw new Error("read-back mismatch: output does not match entry.txt");
-}
+writeFileSync(join(outDir, "entry.txt"), text);
